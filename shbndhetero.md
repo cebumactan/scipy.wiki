@@ -1,0 +1,1 @@
+ * auto project to construct the heteroclinic orbit
