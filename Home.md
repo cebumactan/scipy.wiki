@@ -1,1 +1,1 @@
-* [shbndhetero]
+* [[shbndhetero|shbndhetero]]
