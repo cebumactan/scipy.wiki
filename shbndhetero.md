@@ -49,10 +49,10 @@ Next, to get the heteroclinic orbit, run
 1. shbnd.f90, c.shbndA0, etc
 
    these are obsolete in the following sense. Currently, I follow
- 1. supply numerical data for s for the starting_solution.
+   1. supply numerical data for s for the starting_solution.
 
- 1. continue alpha
+   1. continue alpha
 
- 1. continue nu0
+   1. continue nu0
 
    At first, I attempted 3->1->2, which didn't really work. But I keep these files just in case.
