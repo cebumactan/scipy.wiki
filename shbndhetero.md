@@ -26,6 +26,13 @@ Next, to get the heteroclinic orbit, run
 
 1. In the second run, the objective is to make nu0 = X01 eigenvector that is the heteroclinic. It turns out the continuation of the 200th orbit of the first run generate the heteroclinic orbit at the additional 86th orbit.
 
+## some details in shbnd_data.f90 code
+
+1. In the STPNT module, it initializes all the parameter values. Since I have all the formulas having been computed, I calculate all of them and store in PAR array.
+
+    1. In particular, because I'm so lazy, nu0, nu1 vector components and eps0, eps1 values are just copied directly in the code, whose number I took from explicit_solution.py script run. Others are computed in fortran code.
+
+1. In the BNCD module, I recalculate all the exact formulas, store them. Far from optimized code. Only constraints on the initial, final points, and unit length conditions are kept.
 
 # Files description
 
