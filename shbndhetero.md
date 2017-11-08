@@ -55,9 +55,9 @@ Next, to get the heteroclinic orbit, run
 
 1. mypar.npy
 
-    since the data has to be consistent, I input all the parameter values in fortran and derive some others in fortran and saved it into mypar.npy and use this in my other python script. 
+    parameter values at the starting point solution.
 
-    Importantly, this parameter is at the starting point solution.
+    since the data has to be consistent, these are generated in the fortran code in the run by AUTO. 
 
 1. heteropar.npy
 
