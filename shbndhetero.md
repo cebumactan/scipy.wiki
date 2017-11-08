@@ -10,6 +10,23 @@ Next, to get the heteroclinic orbit, run
 
     AUTO> secondrun = run(firstrun(200),e='shbnd_data',c='shbnd_data.2)
 
+## some details in running AUTO
+
+1. We use a bit different formulation from how the paper by Doedel, Friedman did. Because we have computed all the formulas of eigenvalues and eigenvectors in our paper, we don't let AUTO compute them as constraints equations.
+
+1. In our constraint module BCND in shbnd_data.f90, only followings are the constraints. Not being optimal, all others are just exactly calculated by the formulas I wrote in the module. Those values are tested to be valid.
+    1. nu0, nu1 vector be unit length,
+    1. initial and final points be the M0 + epsilon0 nu0, and M1+epsilon1 nu1.
+
+1. By running the python script explicit_solution.py, we generate (t,p,q,r,s) columns in the text file. The ode integration may be largely improved. This solution is on p=0, and alpha=0.
+
+1. In the first AUTO run, it admits my starting_solution_scaled.dat as designated in c.shbnd_data.1 Admitting the data was successful showing EP in the continuation.
+
+1. The purpose of the first run is to capture an orbit with nontrivial alpha as the new starting solution for the second run. The starting solution we provided took advantages of having alpha=0, and being on p=0 plane. These orbits are still on p=0 plane.
+
+1. In the second run, the objective is to make nu0 = X01 eigenvector that is the heteroclinic. It turns out the continuation of the 200th orbit of the first run generate the heteroclinic orbit at the additional 86th orbit.
+
+
 # Files description
 
 1. explicit_solution.py
