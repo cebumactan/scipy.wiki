@@ -2,13 +2,13 @@
 
 To compute the heteroclinic orbit,
 
-    AUTO> firstrun = run(e='shbnd_data',c='shbnd_data.1)
+    AUTO> firstrun = run(e='shbnd_data',c='shbnd_data.1')
 
 this produces the orbits on p=0 plane with nontrivial alpha.
 
 Next, to get the heteroclinic orbit, run
 
-    AUTO> secondrun = run(firstrun(200),e='shbnd_data',c='shbnd_data.2)
+    AUTO> secondrun = run(firstrun(200),e='shbnd_data',c='shbnd_data.2')
 
 ## some details in running AUTO
 
@@ -69,6 +69,14 @@ Next, to get the heteroclinic orbit, run
 1. heteropar.npy
 
    parameter values at my heteroclinic solution.
+
+1. hetero.dat
+
+   text file that contains 5 columns of data (t,p,q,r,s). The first line contains the parameter values.
+
+1. hetero_scaled.data
+
+   text file that contains 5 columns of data (t',p,q,r,s), where t' is scaled so that t' runs from 0 to 1.
 
 1. shbnd.f90, c.shbndA0, etc
 
